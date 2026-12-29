@@ -142,6 +142,14 @@ function processBody(html) {
    measures and mistakes). The brief text is the only source of this copy, so
    every article gets its own material rather than a shared template.
    It makes no client results, rankings, revenue or guaranteed outcomes. */
+/* Rotates the generic frame sentences in guide workbooks through three
+   wordings, chosen deterministically per article slug, so the same sentence
+   does not repeat verbatim across every guide. */
+function pickVariant(slug, options) {
+  const n = [...slug].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+  return options[n % options.length];
+}
+
 function buildArticleWorkbook(a) {
   const g = ARTICLE_GUIDES[a.slug];
   if (!g) throw new Error(`Missing editorial guide for article: ${a.slug}`);
@@ -161,7 +169,7 @@ function buildArticleWorkbook(a) {
   ${decisions}
 
   <h2>What to gather before you start</h2>
-  <p>Good decisions rest on good evidence. Before you choose a tactic, gather these inputs and note where each one came from and how recent it is:</p>
+  <p>${pickVariant(a.slug, ['Good decisions rest on good evidence. Before you choose a tactic, gather these inputs and note where each one came from and how recent it is:', 'Choose a tactic only after you have gathered the inputs below. Note where each one came from and how recent it is:', 'Most weak decisions start with thin evidence. Collect these inputs first, and note their source and date:'])}</p>
   <ul>${inputs}</ul>
 
   <h2>How to tell whether it is working</h2>
@@ -173,9 +181,9 @@ function buildArticleWorkbook(a) {
 
   <h2>Questions to settle before you start</h2>
   <h3>Where should I start?</h3>
-  <p>Start with the first decision above, "${esc(g.decisions[0].split('|')[0])}". It is the one most likely to remove uncertainty before any work begins.</p>
+  <p>Start with the first decision above, "${esc(g.decisions[0].split('|')[0])}". ${pickVariant(a.slug, ['It is the one most likely to remove uncertainty before any work begins.', 'It usually removes the most uncertainty before any work begins.', 'Settling it first usually saves the most time later.'])}</p>
   <h3>Do I need outside help?</h3>
-  <p>Outside help is worth considering when access, technical work or research depth exceeds what you can handle in-house. Ask for a written scope with named deliverables, owners and a reporting method before you agree to anything.</p>
+  <p>${pickVariant(a.slug, ['Outside help is worth considering when access, technical work or research depth exceeds what you can handle in-house.', 'Consider outside help when access, technical work or research depth goes beyond what you can handle in-house.', 'Bringing in someone else makes sense once access, technical work or research depth outgrows your in-house capacity.'])} ${pickVariant(a.slug, ['Ask for a written scope with named deliverables, owners and a reporting method before you agree to anything.', 'Before you agree to anything, ask for a written scope that names deliverables, owners and a reporting method.', 'Get a written scope with named deliverables, owners and a reporting method before you commit.'])}</p>
   <p>If you are ${esc(g.audience)} and want a second opinion on your own situation, you can send the page or campaign details through the <a href="/contact">contact page</a>.</p>`;
 }
 
