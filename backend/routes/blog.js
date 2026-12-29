@@ -47,6 +47,16 @@ function postCanonical(r) {
   return clean;
 }
 
+function slugTaken(slug, excludeId) {
+  return !!db.prepare('SELECT id FROM blog_posts WHERE slug=? AND id != ?').get(slug, excludeId || -1);
+}
+
+function cleanTags(input) {
+  if (input == null) return [];
+  if (!Array.isArray(input)) return null;
+  return input.map((t) => String(t).trim()).filter(Boolean).slice(0, 20);
+}
+
 function uniqueSlug(title, excludeId) {
   let slug = slugify(title);
   let candidate = slug;
@@ -68,7 +78,10 @@ router.get('/', (req, res) => {
   if (tag) { sql += ' AND tags_json LIKE ?'; params.push('%"' + String(tag) + '"%'); }
   if (q) { sql += ' AND (title LIKE ? OR excerpt LIKE ? OR content LIKE ?)'; const like = '%' + String(q) + '%'; params.push(like, like, like); }
   sql += ' ORDER BY publish_date DESC, id DESC';
-  let rows = db.prepare(sql).all(...params);
+  // ?limit= caps the number of posts (1–100). Without it, all matching posts are returned.
+  const limit = parseInt(req.query.limit, 10);
+  if (Number.isFinite(limit) && limit > 0) { sql += ' LIMIT ?'; params.push(Math.min(limit, 100)); }
+  const rows = db.prepare(sql).all(...params);
   ok(res, rows.map(publicPost));
 });
 
@@ -114,8 +127,12 @@ router.get('/admin/recent', requireAuth, (req, res) => {
 // POST /api/blog  (admin)
 router.post('/', requireAuth, (req, res) => {
   const b = req.body || {};
-  if (!b.title) return fail(res, 'Title is required.');
+  if (!b.title || !String(b.title).trim()) return fail(res, 'Title is required.');
+  const tags = cleanTags(b.tags);
+  if (tags === null) return fail(res, 'Tags must be a list of text values.');
   const slug = b.slug ? slugify(b.slug) : uniqueSlug(b.title);
+  if (!slug) return fail(res, 'The slug must contain letters or numbers.');
+  if (slugTaken(slug)) return fail(res, 'A blog post with this slug already exists. Choose a different slug.', 409);
   const cat = b.category || '';
   if (cat) {
     db.prepare('INSERT OR IGNORE INTO blog_categories (name, slug) VALUES (?,?)').run(cat, slugify(cat));
@@ -125,7 +142,7 @@ router.post('/', requireAuth, (req, res) => {
     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
   `).run(
     String(b.title), slug, b.excerpt || '', b.content || '', cat,
-    JSON.stringify(b.tags || []), b.image || '', b.author || 'Prosengit Kundu',
+    JSON.stringify(tags), b.image || '', b.author || 'Prosengit Kundu',
     b.publish_date || new Date().toISOString().slice(0, 10), b.read_time || '',
     b.published != null ? (b.published ? 1 : 0) : 0, b.featured ? 1 : 0,
     b.seo_title || '', b.seo_description || '', b.canonical_url || '',
@@ -141,6 +158,10 @@ router.put('/:id', requireAuth, (req, res) => {
   if (!row) return fail(res, 'Post not found.', 404);
   const b = req.body || {};
   const slug = b.slug ? slugify(b.slug) : row.slug;
+  if (!slug) return fail(res, 'The slug must contain letters or numbers.');
+  if (slugTaken(slug, id)) return fail(res, 'A blog post with this slug already exists. Choose a different slug.', 409);
+  const tags = cleanTags(b.tags);
+  if (tags === null) return fail(res, 'Tags must be a list of text values.');
   const cat = b.category != null ? b.category : row.category;
   if (cat) db.prepare('INSERT OR IGNORE INTO blog_categories (name, slug) VALUES (?,?)').run(cat, slugify(cat));
   db.prepare(`
@@ -152,7 +173,7 @@ router.put('/:id', requireAuth, (req, res) => {
     b.excerpt != null ? String(b.excerpt) : row.excerpt,
     b.content != null ? String(b.content) : row.content,
     cat,
-    JSON.stringify(b.tags || (row.tags_json ? JSON.parse(row.tags_json) : [])),
+    JSON.stringify(tags != null ? tags : parseJson(row.tags_json, [])),
     b.image != null ? String(b.image) : row.image,
     b.author != null ? String(b.author) : row.author,
     b.publish_date != null ? String(b.publish_date) : row.publish_date,
