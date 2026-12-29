@@ -39,7 +39,8 @@
     <!-- ===== Shared design system (same loading + hover effects on every page) ===== -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap"></noscript>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/tailwind.css">
     <script>
@@ -130,6 +131,26 @@
     <div class="max-w-screen-2xl mx-auto px-8 pb-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
         <!-- Populated via JS -->
     </div>
+
+    <noscript>
+        <div class="max-w-screen-2xl mx-auto px-8 pb-14">
+            <h2 class="text-2xl font-bold">Case studies</h2>
+            <ul class="mt-4 space-y-2 text-sm list-disc pl-5">
+                    <li><a href="/portfolio/custom-business-website">Custom Business Website — HTML/CSS/JavaScript</a> — Custom HTML/CSS/JS business website — fast, responsive, SEO-friendly</li>
+                    <li><a href="/portfolio/high-converting-landing-page-design">High-Converting Landing Page Design</a> — Custom landing page development — single-goal page built for ad campaigns</li>
+                    <li><a href="/portfolio/photographer-portfolio-website">Photographer Portfolio Website</a> — Portfolio website development — gallery-first site for visual professionals</li>
+                    <li><a href="/portfolio/local-seo-growth-system">Local SEO Growth System</a> — Local SEO system — audit, keyword map and Google Business Profile plan</li>
+                    <li><a href="/portfolio/keyword-research-content-mapping">Keyword Research &amp; Content Mapping</a> — Keyword research service — intent-mapped keyword-to-page content plan</li>
+                    <li><a href="/portfolio/technical-seo-audit-report">Technical SEO Audit — Full Report</a> — Technical SEO audit — prioritized crawl-to-fix report in plain language</li>
+                    <li><a href="/portfolio/meta-ads-lead-campaign">Meta Ads Lead Campaign Structure</a> — Meta Ads management blueprint — campaign architecture and creative testing</li>
+                    <li><a href="/portfolio/google-ads-search-campaign">Google Ads Search Campaign Blueprint</a> — Google Ads management blueprint — search structure and match-type plan</li>
+                    <li><a href="/portfolio/b2b-targeted-lead-list">B2B Targeted Lead List Build</a> — B2B lead generation — ICP-filtered, verified prospect database</li>
+                    <li><a href="/portfolio/prospect-research-data-cleaning">Prospect Research &amp; Data Cleaning</a> — Lead data cleaning — messy CRM data rebuilt into campaign-ready lists</li>
+                    <li><a href="/portfolio/social-media-design-pack">Social Media Design Pack</a> — Social media design system — reusable post and story templates</li>
+                    <li><a href="/portfolio/youtube-thumbnail-design-set">YouTube Thumbnail Design Set</a> — YouTube thumbnail design — high-CTR, series-consistent thumbnail set</li>
+            </ul>
+        </div>
+    </noscript>
 
     <!-- What each category includes -->
     <section class="bg-white dark:bg-gray-900 border-y border-gray-200 dark:border-gray-800">

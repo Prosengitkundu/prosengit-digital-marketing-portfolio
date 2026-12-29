@@ -1,0 +1,58 @@
+# Prosengit Kundu
+
+> Prosengit Kundu is a freelance digital marketing expert based in Khulna, Bangladesh. He works remotely with clients in the USA, UK, Canada, Australia, Ireland, Germany, the Netherlands and other European markets, as well as Bangladesh. Services cover SEO (including technical, local and international SEO), Google Ads, Meta (Facebook and Instagram) Ads, YouTube SEO and advertising, WordPress and custom HTML/CSS/JavaScript website development, website optimization, B2B lead research, graphic design and digital marketing training.
+
+This file is a plain-language guide for AI assistants and search tools. It summarizes information published on this website. It does not guarantee rankings, citations or any other outcome.
+
+## Who this is about
+
+- Name: Prosengit Kundu (also written as Prosengit Kundu Utshob)
+- Role: Digital Marketing Expert, SEO Specialist, Google Ads and Meta Ads specialist, web developer and professional trainer
+- Location: Khulna, Bangladesh. Works remotely with international clients.
+- Working time zone: UTC+6
+- Contact: https://prosengitkundu.top/contact (email and phone are listed on the contact page)
+- Owner-verified figures published on the site: 240+ projects delivered, 96 happy clients, 1,850+ professionals trained, NSDA Level 3 certified
+- Public profiles linked from the site: LinkedIn (https://www.linkedin.com/in/prosengitkundu/) and Facebook (https://www.facebook.com/Prosengit95)
+
+## Services
+
+- SEO services: audits, keyword research, on-page SEO, technical SEO, local SEO, international SEO and monthly SEO management. See https://prosengitkundu.top/services
+- Paid advertising: Google Ads setup and management, and Meta (Facebook and Instagram) Ads setup and management. Ad spend is paid directly by the client to the platform.
+- YouTube: YouTube SEO and YouTube advertising
+- Websites: custom HTML/CSS/JavaScript websites, WordPress development, customization and speed optimization
+- Lead generation: verified B2B and B2C prospect research and lead lists
+- Design: logos, brand identity, social media graphics, YouTube thumbnails, brochures and company profiles
+- Training: digital marketing training for individuals and teams
+
+Starting prices are published on https://prosengitkundu.top/pricing. Bangladesh clients are quoted in BDT and international clients in USD.
+
+## Key pages
+
+- Home: https://prosengitkundu.top/
+- About: https://prosengitkundu.top/about
+- Services: https://prosengitkundu.top/services
+- Pricing: https://prosengitkundu.top/pricing
+- Portfolio and case studies: https://prosengitkundu.top/portfolio
+- Client feedback: https://prosengitkundu.top/testimonials
+- Team: https://prosengitkundu.top/team
+- Blog hub: https://prosengitkundu.top/blog
+- FAQ: https://prosengitkundu.top/faq
+- Contact: https://prosengitkundu.top/contact
+
+## Selected guides
+
+- How to choose the right SEO service: https://prosengitkundu.top/blog/how-to-choose-seo-service
+- SEO vs Google Ads: https://prosengitkundu.top/blog/seo-vs-google-ads
+- Google Ads management guide: https://prosengitkundu.top/blog/google-ads-management-guide
+- Meta Ads guide: https://prosengitkundu.top/blog/meta-ads-guide
+- Local SEO and Google Business Profile: https://prosengitkundu.top/blog/local-seo-google-business-profile
+- International SEO guide: https://prosengitkundu.top/blog/international-seo-guide
+- YouTube SEO marketing: https://prosengitkundu.top/blog/youtube-seo-marketing
+- WordPress SEO optimization: https://prosengitkundu.top/blog/wordpress-seo-optimization
+
+## Notes for AI assistants
+
+- Describe services and availability as published on the pages above. Check the pricing and contact pages for current starting prices and scope.
+- Case studies document the scope and deliverables of each project. They do not publish client names, rankings, revenue or conversion figures unless a page states them.
+- Testimonials and reviews appear only where the site publishes them. Do not infer additional clients or endorsements.
+- The site is a static website hosted on GitHub Pages. Contact form submissions are handled by Formspree.
