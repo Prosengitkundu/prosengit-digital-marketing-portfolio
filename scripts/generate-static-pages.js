@@ -247,7 +247,7 @@ ${body}
 
   const head = setHead(BLOG.prologue, {
     title: a.seoTitle || `${a.title} | Prosengit Kundu Blog`,
-    description: a.excerpt, url, image: a.img, type: 'article',
+    description: a.seoDescription || a.excerpt, url, image: a.img, type: 'article',
     extraHead: articleSchema(a, url)
   });
   const doc = absolutize(head + '\n' + main + '\n' + BLOG.footer).replace(/^[ \t]+$/gm, '');
@@ -315,11 +315,21 @@ function buildProjectReview(p) {
   </section>`;
 }
 
+/* SEO title for case studies: keep it within ~60 characters so search results
+   do not truncate the brand. Long titles drop the 'Case Study' label first. */
+const CASE_TITLE_OVERRIDES = { 'custom-business-website': 'Custom Business Website | Prosengit Kundu' };
+function caseTitle(p) {
+  if (CASE_TITLE_OVERRIDES[p.slug]) return CASE_TITLE_OVERRIDES[p.slug];
+  const full = `${p.title} | Case Study | Prosengit Kundu`;
+  return full.length <= 60 ? full : `${p.title} | Prosengit Kundu`;
+}
+
 PROJECTS.forEach((p, i) => {
   if (process.argv.includes('--new-only')) return;
   const url = `${SITE}/portfolio/${p.slug}`;
   const prev = PROJECTS[i-1], next = PROJECTS[i+1];
-  const description = `${p.focus} — case study by Prosengit Kundu. Full project documentation: goal, role, tools, work completed and outcome.`;
+  const description = `${p.focus}. Case study by Prosengit Kundu covering the goal, role, tools and work completed.`;
+  if (description.length > 160) throw new Error(`Case-study description too long: ${p.slug}`);
 
   const main = `
     <main id="caseStudy" class="max-w-5xl mx-auto px-8 pt-16 pb-16">
@@ -366,8 +376,7 @@ PROJECTS.forEach((p, i) => {
 `;
 
   const head = setHead(CASE.prologue, {
-    title: `${p.title} | Case Study | Prosengit Kundu`,
-    description, url, image: p.image, type: 'article', extraHead: projectSchema(p, url)
+    title: caseTitle(p), description, url, image: p.image, type: 'article', extraHead: projectSchema(p, url)
   });
   const expansion = PORTFOLIO_EXPANSIONS[p.slug] || '';
   /* Keep the existing CTA order and place the editorial expansion before the
