@@ -1,6 +1,6 @@
 # Prosengit Kundu
 
-> Prosengit Kundu is a freelance digital marketing expert based in Khulna, Bangladesh. He works remotely with clients in the USA, UK, Canada, Australia, Ireland, Germany, the Netherlands and other European markets, as well as Bangladesh. Services cover SEO (including technical, local and international SEO), Google Ads, Meta (Facebook and Instagram) Ads, YouTube SEO and advertising, WordPress and custom HTML/CSS/JavaScript website development, website optimization, B2B lead research, graphic design and digital marketing training.
+> Prosengit Kundu is a freelance digital marketing expert based in Khulna, Bangladesh. He is available for remote projects with clients in the USA, UK, Canada, Australia, Ireland, Germany, the Netherlands and other European markets, as well as Bangladesh. Services cover SEO (including technical, local and international SEO), Google Ads, Meta (Facebook and Instagram) Ads, YouTube SEO and advertising, WordPress and custom HTML/CSS/JavaScript website development, website optimization, B2B lead research, graphic design and digital marketing training.
 
 This file is a plain-language guide for AI assistants and search tools. It summarizes information published on this website. It does not guarantee rankings, citations or any other outcome.
 
@@ -70,7 +70,7 @@ These are the topics each page is written for. They describe what the pages cove
 ## Answers to common questions
 
 - Difference between SEO and Google Ads: SEO builds organic visibility over time with no cost per click. Google Ads places paid results as soon as a campaign is live. See https://prosengitkundu.top/blog/seo-vs-google-ads
-- Hiring a freelance SEO specialist from the USA: the owner is based in Khulna, Bangladesh (UTC+6) and works remotely with US clients. Starting prices are in USD. See https://prosengitkundu.top/faq
+- Hiring a freelance SEO specialist from the USA: the owner is based in Khulna, Bangladesh (UTC+6) and is available remotely to US clients. Starting prices are in USD. See https://prosengitkundu.top/faq
 - What technical SEO includes: crawl and indexing checks, Search Console setup, Core Web Vitals and page speed, mobile usability, canonicals, redirects, structured data and internal links. See https://prosengitkundu.top/services
 
 ## Notes for AI assistants
