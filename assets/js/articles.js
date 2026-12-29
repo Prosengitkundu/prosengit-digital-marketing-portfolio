@@ -40,7 +40,7 @@ const ARTICLES = [
   <h3>2. Existing website, declining or flat traffic</h3>
   <p>Start with an <strong>SEO audit</strong>. A proper audit will identify why visibility is stuck: technical errors, thin content, cannibalizing pages, missing metadata or slow pages. Never buy "monthly SEO" before an audit has told you what the monthly work should actually be.</p>
   <h3>3. Local business serving one city or region</h3>
-  <p>You need <strong>local SEO</strong>: Google Business Profile optimization, consistent business information across directories, local landing pages and review strategy. Local SEO is often the highest-ROI channel a small local business can invest in, because competition is limited to your area.</p>
+  <p>You need <strong>local SEO</strong>: Google Business Profile optimization, consistent business information across directories, local landing pages and review strategy. Local SEO suits small businesses that serve customers in a defined area, because local searches are often more specific than national ones.</p>
   <h3>4. Content-rich site that needs a system</h3>
   <p>If you already publish content but rankings are inconsistent, you likely need <strong>content strategy and internal linking</strong> — clustering topics, strengthening key pages and removing duplication — rather than more new content.</p>
 
@@ -158,7 +158,7 @@ const ARTICLES = [
   <ul>
     <li><strong>Spelling and terminology vary.</strong> Americans search "optimize website speed"; Britons search "optimise website speed". A California plumber and a London plumber describe identical services in different words. Research each target market separately instead of assuming one list fits all.</li>
     <li><strong>Volume and difficulty are country-specific.</strong> A keyword that is easy to win in one market can be brutally competitive in the United States or United Kingdom. Always check difficulty for the country you actually want customers from.</li>
-    <li><strong>Local modifiers change everything.</strong> "SEO services" is a global battlefield; "SEO services for small businesses in Austin" is a winnable local query. For location-based businesses, service × city combinations are usually the highest-ROI targets.</li>
+    <li><strong>Local modifiers change everything.</strong> "SEO services" is a global battlefield; "SEO services for small businesses in Austin" is a winnable local query. For location-based businesses, service × city combinations are often worth testing first.</li>
     <li><strong>SERP features differ by market.</strong> The same query can trigger a map pack in one country and shopping results in another. Study the actual results page in your target market (use a location-accurate search or a rank-checking tool set to that country) before planning content.</li>
   </ul>
   <p>The full playbook for ranking across borders — targeting, structure and hreflang awareness — is covered in <a href="/blog/international-seo-guide">the international SEO guide</a>.</p>
@@ -606,7 +606,7 @@ const ARTICLES = [
     <li><strong>New website, no rankings yet:</strong> run modest ads for your highest-intent keywords while SEO foundations are built. Ads buy you learning; SEO buys you compounding.</li>
     <li><strong>Established rankings, stagnant growth:</strong> shift some budget to SEO content and use ads only for high-margin offers or seasonal pushes.</li>
     <li><strong>One-time or event-based offer:</strong> ads. There is no time for SEO to mature.</li>
-    <li><strong>Local service business:</strong> local SEO plus a tightly geotargeted search campaign is usually the highest-ROI pairing available.</li>
+    <li><strong>Local service business:</strong> local SEO plus a tightly geotargeted search campaign is often a practical pairing to test.</li>
     <li><strong>Tight monthly budget:</strong> SEO with a long horizon, funded consistently, beats ads run too thin to generate meaningful data.</li>
   </ul>
 
@@ -655,7 +655,7 @@ const ARTICLES = [
   cat: "Paid Ads",
   date: "May 12, 2026",
   read: "15 min read",
-  excerpt: "Google captures existing demand; Meta creates it. Understanding that single difference makes the platform decision almost automatic.",
+  excerpt: "Google captures existing demand; Meta creates it. Understanding that single difference makes the platform choice much easier.",
   img: "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=680",
   body: `
   <p>Businesses often ask which is "better" — Google Ads or Meta (Facebook/Instagram) Ads. It is the wrong frame. The platforms serve fundamentally different moments in a customer's journey, and the decision becomes easy once you understand what each one is actually selling you.</p>
@@ -708,7 +708,7 @@ const ARTICLES = [
     <li><strong>Define a qualified lead in writing.</strong> Not a click or a form start — a genuinely sales-ready inquiry. Both platforms must be measured against this same definition.</li>
     <li><strong>Give each platform a fair learning budget.</strong> Launching with too little spend produces inconclusive data and wrong conclusions. Sustain the test long enough for each platform to exit its learning phase before judging.</li>
     <li><strong>Scale winners gradually.</strong> Increase budgets in controlled steps (not 10x overnight), keep audience definitions stable while you scale, and refresh creative before fatigue sets in.</li>
-    <li><strong>Keep retargeting always-on.</strong> Whichever platform wins prospecting, retargeting across both is usually the highest-ROI spend — see <a href="/blog/power-of-retargeting">the retargeting guide</a>.</li>
+    <li><strong>Keep retargeting always-on.</strong> Whichever platform wins prospecting, retargeting across both is often a good use of budget — see <a href="/blog/power-of-retargeting">the retargeting guide</a>.</li>
   </ol>
   <p>For the full operational playbooks, read <a href="/blog/google-ads-management-guide">Google Ads management — the complete guide</a> and <a href="/blog/meta-ads-guide">Meta Ads (Facebook &amp; Instagram) — the practical guide</a>.</p>
 
@@ -737,7 +737,7 @@ const ARTICLES = [
   cat: "Paid Ads",
   date: "Apr 28, 2026",
   read: "11 min read",
-  excerpt: "Most of your visitors leave without buying. Retargeting is how you stay in front of them until they're ready — often the highest-ROI money in marketing.",
+  excerpt: "Most of your visitors leave without buying. Retargeting is how you stay in front of them until they're ready — often one of the most efficient places to spend a marketing budget.",
   img: "assets/images/work/meta-ads-dashboard.jpg",
   body: `
   <p>Here is the statistic that explains most online business frustration: the large majority of first-time website visitors leave without buying, filling a form or sending a message. Not because the offer was bad — because they were busy, comparing options, or simply not ready yet. Retargeting (also called remarketing) is the discipline of staying visible to those people until readiness arrives.</p>
@@ -1310,7 +1310,7 @@ const ARTICLES = [
   cat: "Website Optimization",
   date: "Jan 22, 2026",
   read: "12 min read",
-  excerpt: "Speed is where user experience and search rankings meet. Core Web Vitals explained in plain language, plus the fixes that recover most lost milliseconds.",
+  excerpt: "Speed is where user experience and search rankings meet. Core Web Vitals explained in plain language, plus the fixes that usually save the most time.",
   img: "https://images.pexels.com/photos/8217724/pexels-photo-8217724.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=680",
   body: `
   <p>Website speed used to be an invisible technical preference. It is now a measured, reported ranking factor and one of the most direct levers on revenue: study after study shows conversion rates falling as load time climbs from one second to three to five. Visitors interpret speed as competence — a slow site reads as a neglectful business.</p>
@@ -1561,7 +1561,7 @@ const ARTICLES = [
     <li><strong>Facebook</strong> — still the broadest reach in Bangladesh and many markets; local customers, community groups, events, Marketplace. If your customers are general consumers, start here.</li>
     <li><strong>Instagram</strong> — visual products and lifestyle brands; younger buyers, food, fashion, design, fitness.</li>
     <li><strong>LinkedIn</strong> — B2B services, consultants, trainers; decision makers research vendors here.</li>
-    <li><strong>YouTube</strong> — the second-largest search engine; tutorials, reviews and how-to content that compounds for years.</li>
+    <li><strong>YouTube</strong> — one of the largest search platforms; tutorials, reviews and how-to content that compounds for years.</li>
   </ul>
   <p>Choose where your customers already spend attention — then ignore the others until this one works. One strong platform outperforms four weak ones, both for algorithms and for your calendar.</p>
 
@@ -1765,7 +1765,7 @@ const ARTICLES = [
     <li><strong>Vocabulary:</strong> "lawyer" vs "solicitor," "plumber" phrasing, "cell phone" vs "mobile phone" — research each market's real terms.</li>
     <li><strong>Volume and difficulty:</strong> always measured per country. Track them separately; a global average misleads.</li>
     <li><strong>SERP layout:</strong> the same query can trigger map packs, shopping units or different feature mixes by country. Study each market's actual results page.</li>
-    <li><strong>Local modifiers:</strong> service × city combinations ("emergency plumber Austin") are usually the highest-ROI targets for location businesses expanding abroad.</li>
+    <li><strong>Local modifiers:</strong> service × city combinations ("emergency plumber Austin") are often a sensible place to start for location businesses expanding abroad.</li>
   </ul>
   <p>The research method itself is covered step by step in <a href="/blog/what-is-keyword-research">the keyword research guide</a> — apply it once per target market.</p>
 
@@ -1820,7 +1820,7 @@ const ARTICLES = [
   cat: "Paid Ads",
   date: "Sep 16, 2026",
   read: "19 min read",
-  excerpt: " Search, Display and YouTube campaigns that waste nothing: account structure, keyword strategy, ad copy, conversion tracking, budgets and weekly optimization routines.",
+  excerpt: " Search, Display and YouTube campaigns that keep wasted spend low: account structure, keyword strategy, ad copy, conversion tracking, budgets and weekly optimization routines.",
   img: "assets/images/work/google-ads-dashboard.jpg",
   body: `
   <p>Google Ads can be the fastest customer-acquisition channel a small business ever uses — or the fastest way to burn a marketing budget. The difference is never luck. It is structure: tight keyword grouping, honest conversion tracking, disciplined budgets and weekly optimization. This guide walks through the complete management playbook I use for client accounts, written so you can audit your own campaigns or evaluate any manager you hire.</p> <p>See how this structure was set up in practice in the <a href='/portfolio/google-ads-search-campaign'>Google Ads Search Campaign Blueprint</a>.</p>
@@ -1914,7 +1914,7 @@ const ARTICLES = [
   <ul>
     <li><strong>Cold:</strong> interest stacks, lookalikes of customers or quality leads, broad with creative-led targeting. Keep audiences large enough to learn; hyper-narrow targeting usually backfires now.</li>
     <li><strong>Warm:</strong> video viewers, page engagers, site visitors — the bridge between cold reach and conversion.</li>
-    <li><strong>Hot/retargeting:</strong> form starters who didn't submit, pricing-page visitors, past customers for upsell. Almost always the highest-ROI segment — see <a href="/blog/power-of-retargeting">the retargeting guide</a>.</li>
+    <li><strong>Hot/retargeting:</strong> form starters who didn't submit, pricing-page visitors, past customers for upsell. Often one of the most responsive segments — see <a href="/blog/power-of-retargeting">the retargeting guide</a>.</li>
   </ul>
   <p>Separate cold, warm and retargeting into distinct campaigns so budgets, messages and frequency stay controlled per temperature.</p>
 
@@ -1972,10 +1972,10 @@ const ARTICLES = [
   cat: "SEO",
   date: "Sep 16, 2026",
   read: "17 min read",
-  excerpt: "Win the map pack and local searches: Google Business Profile optimization, local keywords, citations, reviews and location pages — the highest-ROI channel for local businesses.",
+  excerpt: "Improve your visibility in local search: Google Business Profile optimization, local keywords, citations, reviews and location pages — a practical channel for local businesses.",
   img: "assets/images/work/seo-analytics-dashboard.jpg",
   body: `
-  <p>For a plumber in Austin, a clinic in London or a restaurant in Sydney, national rankings are irrelevant — what matters is appearing when nearby customers search. Local SEO is the system for winning that visibility: Google Maps presence, local keyword coverage, consistent business information and review momentum. For most local service businesses it is the highest-ROI marketing channel available, because competition is limited to a geographic area instead of the entire internet.</p> <p>For a worked example of a local search plan, read the <a href='/portfolio/local-seo-growth-system'>Local SEO Growth System</a>.</p>
+  <p>For a plumber in Austin, a clinic in London or a restaurant in Sydney, national rankings are irrelevant — what matters is appearing when nearby customers search. Local SEO is the system for winning that visibility: Google Maps presence, local keyword coverage, consistent business information and review momentum. For most local service businesses it is one of the most practical marketing channels, because competition is concentrated in a geographic area instead of the entire internet.</p> <p>For a worked example of a local search plan, read the <a href='/portfolio/local-seo-growth-system'>Local SEO Growth System</a>.</p>
 
   <h2>How local search works</h2>
   <p>For queries with local intent ("emergency plumber near me," "best dental clinic Khulna"), Google shows a map pack alongside organic results. Rankings blend three factors: <strong>relevance</strong> (does this business match the query?), <strong>distance</strong> (how close to the searcher?), and <strong>prominence</strong> (how well-known and trusted?). You cannot change distance — but relevance and prominence are fully workable.</p>
@@ -2045,7 +2045,7 @@ const ARTICLES = [
   cat: "Web Development",
   date: "Sep 16, 2026",
   read: "17 min read",
-  excerpt: "WordPress can rank superbly — when it's lean. Theme selection, plugin discipline, speed optimization, security hardening and SEO configuration, step by step.",
+  excerpt: "WordPress can rank well when it is kept lean. Theme selection, plugin discipline, speed optimization, security hardening and SEO configuration, step by step.",
   img: "assets/images/work/business-website-design.jpg",
   body: `
   <p>WordPress powers an enormous share of business websites — and an enormous share of slow, bloated, hacked business websites. The platform is not the problem; undisciplined implementation is. A lean, properly configured WordPress site can be fast, secure and excellent at SEO. This guide covers the complete optimization standard: setup, speed, security and search configuration.</p>
@@ -2119,10 +2119,10 @@ const ARTICLES = [
   cat: "Digital Marketing",
   date: "Sep 16, 2026",
   read: "16 min read",
-  excerpt: "YouTube is the world's second search engine. Keyword research, titles, thumbnails, retention and channel strategy — how videos rank and turn viewers into customers.",
+  excerpt: "YouTube is one of the largest search platforms on the internet. Keyword research, titles, thumbnails, retention and channel strategy — how videos rank and turn viewers into customers.",
   img: "assets/images/work/youtube-thumbnail-designs.jpg",
   body: `
-  <p>YouTube is the world's second-largest search engine — and Google increasingly surfaces videos in regular search results. For educators, coaches, SaaS brands, local experts and creators, YouTube SEO is a compounding visibility channel hiding in plain sight. This guide covers the full system: research, packaging, retention and conversion.</p> If you are considering YouTube SEO for business, the same logic applies: find what your viewers search for, then make each video easy for YouTube and Google to understand.
+  <p>YouTube is one of the largest search platforms — and Google increasingly surfaces videos in regular search results. For educators, coaches, SaaS brands, local experts and creators, YouTube SEO is a compounding visibility channel hiding in plain sight. This guide covers the full system: research, packaging, retention and conversion.</p> If you are considering YouTube SEO for business, the same logic applies: find what your viewers search for, then make each video easy for YouTube and Google to understand.
 
   <h2>How YouTube ranking works</h2>
   <p>YouTube ranks videos on predicted satisfaction: will this searcher or viewer watch, engage and stay on the platform? Core signals include click-through rate (packaging), audience retention and average view duration (content quality), and session behavior (does your video start or extend viewing sessions?). Keywords get you considered; satisfaction gets you ranked. Optimize for both — never for keywords alone.</p>
@@ -2225,7 +2225,7 @@ const ARTICLES = [
   <p>Cold outreach regulations differ across the USA (CAN-SPAM), the UK/EU (GDPR/PECR), Canada (CASL) and Australia (Spam Act). Practical implications: know the lawful basis for B2B contact in each market, always provide clear opt-out, honor removals immediately, and keep data handling documented. Build compliance into list fields (source, date, consent context) from the start. When in doubt, consult local guidance — deliverability and legality are both cheaper than recovery.</p>
 
   <h2>Step 6: Format for outreach, not just delivery</h2>
-  <p>A convertible list includes: company, industry, size signals, contact name, verified title, verified email, phone with country code, LinkedIn URL, source per row, research date, and a personalization note for first lines. Deliver in spreadsheet or CRM-import format with standardized columns and status fields (new / contacted / replied / disqualified). The personalization note is the highest-ROI field — one genuine observation per prospect transforms reply rates.</p>
+  <p>A convertible list includes: company, industry, size signals, contact name, verified title, verified email, phone with country code, LinkedIn URL, source per row, research date, and a personalization note for first lines. Deliver in spreadsheet or CRM-import format with standardized columns and status fields (new / contacted / replied / disqualified). The personalization note is the field that most affects replies, and one genuine observation per prospect can make a message feel relevant.</p>
 
   <h2>Common international lead generation mistakes</h2>
   <ol>
