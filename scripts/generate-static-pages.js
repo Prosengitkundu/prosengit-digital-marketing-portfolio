@@ -154,21 +154,21 @@ function buildArticleWorkbook(a) {
   const measures = g.measures.map((x) => `<li>${esc(x)}</li>`).join('');
   const risks = g.risks.map((x) => `<li>${esc(x)}</li>`).join('');
   return `
-  <h2>A planning example to work from</h2>
-  <p>Picture a case where ${esc(g.scenario)}. In a situation like this, the useful first question is not what to add next, but which constraint is holding back the result. The aim is to ${esc(g.outcome)}.</p>
+  <h2>A realistic planning example</h2>
+  <p>Consider this situation: ${esc(g.scenario)}. The first question is rarely what to add next. It is which constraint is holding back the result, and the goal is to ${esc(g.outcome)}.</p>
 
   <h2>Four decisions to settle before you spend budget</h2>
   ${decisions}
 
-  <h2>What to gather first</h2>
-  <p>A decision is only as good as the evidence behind it. For this topic, collect the following before choosing a tactic, and note where each item came from and how recent it is:</p>
+  <h2>What to gather before you start</h2>
+  <p>Good decisions rest on good evidence. Before you choose a tactic, gather these inputs and note where each one came from and how recent it is:</p>
   <ul>${inputs}</ul>
 
   <h2>How to tell whether it is working</h2>
-  <p>Track a small number of measures that connect directly to the goal, and compare like-for-like periods:</p>
+  <p>Keep an eye on a few measures that connect to the goal, and compare like-for-like periods:</p>
   <ul>${measures}</ul>
 
-  <h2>Mistakes that waste time on this topic</h2>
+  <h2>Common mistakes to avoid</h2>
   <ul>${risks}</ul>
 
   <h2>Questions to settle before you start</h2>
