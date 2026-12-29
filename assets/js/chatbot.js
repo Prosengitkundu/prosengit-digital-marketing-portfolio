@@ -32,7 +32,7 @@
         name: 'Prosengit Kundu',
         fullName: 'Prosengit Kundu Utshob',
         role: 'Digital Marketing Expert, Professional Trainer & Freelancer',
-        avatar: 'assets/images/prosengit-kundu-professional-128.webp',
+        avatar: '/assets/images/prosengit-kundu-professional-128.webp',
         phone: '+880 1701-059499',
         phoneShort: '01701059499',
         email: 'Prosengit95@gmail.com',
@@ -980,7 +980,7 @@
                     '🚫 No fake "guaranteed #1 ranking in 30 days" claims — anyone offering that is selling risk',
                     '📈 Honest expectations: technical fixes work in weeks; content gains mature over 2–4 months',
                     '📢 No honest ad manager can guarantee a specific ROAS — I guarantee structure, testing, honest reporting & fast course-correction',
-                    '✅ What I do guarantee: professional work, honest timelines and transparent pricing'
+                    '✅ What I commit to: professional work, honest timelines and transparent pricing'
                 ],
                 links: [
                     { label: '⭐ Testimonials', href: PAGE.testimonials },

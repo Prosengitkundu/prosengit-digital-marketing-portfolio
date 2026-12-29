@@ -344,7 +344,7 @@ PROJECTS.forEach((p, i) => {
         <a href="/portfolio" class="text-sm font-semibold text-[#0A66C2]">← Back to Portfolio</a>
         <div class="mt-8">
             <div class="text-xs tracking-[3px] font-semibold text-[#F59E0B]">${(CATS[p.cat] || p.cat).toUpperCase()}</div>
-            <h1 class="text-4xl md:text-6xl heading-font tracking-tighter font-bold mt-4 leading-[1.05]">${esc(p.title)}</h1>
+            <h1 class="text-4xl md:text-6xl heading-font tracking-tighter font-bold mt-4 leading-[1.05]">${esc(p.title).replace(/\//g, '/<wbr>')}</h1>
             <p class="text-xl text-gray-600 dark:text-gray-300 mt-5 max-w-3xl">${esc(p.industry)}</p>
         </div>
         <img src="/${p.image}" alt="${esc(p.title)} — project image by Prosengit Kundu" class="w-full aspect-[16/9] object-cover rounded-3xl mt-12" width="1400" height="800" fetchpriority="high" onerror="this.onerror=null;this.src='https://images.pexels.com/photos/270360/pexels-photo-270360.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1400&h=800';">

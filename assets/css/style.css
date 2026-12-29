@@ -2158,3 +2158,13 @@ details.faq-item[open] > *:not(summary) {
 }
 .brand__mark { box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
 .footer-brand__mark { width: 48px; height: 48px; flex-basis: 48px; }
+
+/* Mobile grid fix (Phase 5): two-column lg: grids had no base column count,
+   so their implicit track could grow wider than the phone viewport.
+   Desktop (>=1024px) is unchanged. */
+@media (max-width: 1023px) {
+    .grid.lg\:grid-cols-12,
+    .grid.lg\:grid-cols-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
