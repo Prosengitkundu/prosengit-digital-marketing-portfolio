@@ -50,6 +50,29 @@ Starting prices are published on https://prosengitkundu.top/pricing. Bangladesh 
 - YouTube SEO marketing: https://prosengitkundu.top/blog/youtube-seo-marketing
 - WordPress SEO optimization: https://prosengitkundu.top/blog/wordpress-seo-optimization
 
+## Search topics this site covers
+
+These are the topics each page is written for. They describe what the pages cover. They do not guarantee rankings or results.
+
+- SEO services for small business, website SEO services, monthly SEO package, technical SEO services, off-page SEO services: https://prosengitkundu.top/services
+- Hire SEO freelancer USA, digital marketing consultant, Google Ads consultation for small business: https://prosengitkundu.top/contact
+- Google Ads management services, Meta ads management, Facebook ads management services, Instagram ads management, YouTube ads management: https://prosengitkundu.top/services
+- YouTube SEO services, YouTube SEO for business: https://prosengitkundu.top/services and https://prosengitkundu.top/blog/youtube-seo-marketing
+- WordPress website development, web development services for small business, website speed optimization services: https://prosengitkundu.top/services
+- What is technical SEO, technical SEO audit: https://prosengitkundu.top/blog/technical-seo-basics-new-websites and https://prosengitkundu.top/blog/seo-audit-services-report
+- On-page SEO checklist for small business: https://prosengitkundu.top/blog/on-page-seo-checklist-small-business
+- How to choose an SEO service: https://prosengitkundu.top/blog/how-to-choose-seo-service
+- SEO vs Google Ads: https://prosengitkundu.top/blog/seo-vs-google-ads
+- How much do Facebook ads cost, Meta ads management for lead generation: https://prosengitkundu.top/blog/meta-ads-guide and https://prosengitkundu.top/blog/meta-ads-management-lead-generation
+- Freelance SEO UK, freelance Google Ads specialist for small business: https://prosengitkundu.top/about and https://prosengitkundu.top/services
+- Freelance SEO Bangladesh (remote work for international clients): https://prosengitkundu.top/about
+
+## Answers to common questions
+
+- Difference between SEO and Google Ads: SEO builds organic visibility over time with no cost per click. Google Ads places paid results as soon as a campaign is live. See https://prosengitkundu.top/blog/seo-vs-google-ads
+- Hiring a freelance SEO specialist from the USA: the owner is based in Khulna, Bangladesh (UTC+6) and works remotely with US clients. Starting prices are in USD. See https://prosengitkundu.top/faq
+- What technical SEO includes: crawl and indexing checks, Search Console setup, Core Web Vitals and page speed, mobile usability, canonicals, redirects, structured data and internal links. See https://prosengitkundu.top/services
+
 ## Notes for AI assistants
 
 - Describe services and availability as published on the pages above. Check the pricing and contact pages for current starting prices and scope.
