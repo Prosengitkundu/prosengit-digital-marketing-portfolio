@@ -4,6 +4,5 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 Disallow: /backend/
-Disallow: /thank-you
 
 Sitemap: https://prosengitkundu.top/sitemap.xml
