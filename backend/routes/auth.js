@@ -27,13 +27,17 @@ router.post('/login', loginLimiter, (req, res) => {
     return fail(res, 'Invalid username or password.', 401);
   }
 
-  loginSession(req, user);
-  db.prepare("UPDATE users SET last_login = datetime('now') WHERE id = ?").run(user.id);
-  return ok(res, {
-    id: user.id,
-    username: user.username,
-    name: user.name,
-    role: user.role
+  // Issue a fresh session id on every login so a pre-login cookie can never be reused.
+  req.session.regenerate((err) => {
+    if (err) return fail(res, 'Could not start a session. Please try again.', 500);
+    loginSession(req, user);
+    db.prepare("UPDATE users SET last_login = datetime('now') WHERE id = ?").run(user.id);
+    return ok(res, {
+      id: user.id,
+      username: user.username,
+      name: user.name,
+      role: user.role
+    });
   });
 });
 

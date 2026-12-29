@@ -13,7 +13,7 @@
   'use strict';
   if (!window.fetch) return;
 
-  var API = '';
+  var API = '/api';
   /* Public URLs are clean and extension-less: /, /about, /blog, /blog/<slug>,
      /portfolio/<slug>, /blog-details?id=N, /portfolio-details?id=N, … */
   var PATH = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -240,10 +240,12 @@
       var img = q('#a-img'); if (img && a.image) { img.src = a.image; img.alt = a.title; }
       var body = q('#a-body'); if (body) body.innerHTML = a.content || '';
       // SEO
-      if (a.seo_title) { document.title = a.seo_title; q('meta[name="description"]').setAttribute('content', a.seo_description || ''); }
-      if (a.og_title) q('meta[property="og:title"]').setAttribute('content', a.og_title);
-      if (a.og_description) q('meta[property="og:description"]').setAttribute('content', a.og_description);
-      if (a.og_image) q('meta[property="og:image"]').setAttribute('content', a.og_image);
+      // Each tag is optional: a missing <meta> must not abort the rest of the hydration.
+      if (a.seo_title) document.title = a.seo_title;
+      safe(function () { if (a.seo_description) q('meta[name="description"]').setAttribute('content', a.seo_description); });
+      safe(function () { if (a.og_title) q('meta[property="og:title"]').setAttribute('content', a.og_title); });
+      safe(function () { if (a.og_description) q('meta[property="og:description"]').setAttribute('content', a.og_description); });
+      safe(function () { if (a.og_image) q('meta[property="og:image"]').setAttribute('content', a.og_image); });
     }).catch(function () {});
   }
 
@@ -293,37 +295,46 @@
       var payload = {};
       fd.forEach(function (v, k) { payload[k] = v; });
       var btn = form.querySelector('button[type="submit"]');
+      var label = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      function reset() { if (btn) { btn.disabled = false; btn.textContent = label; } }
+      /* If the CMS cannot take the message, hand it to the form's original
+         endpoint (Formspree in the form's action) so no enquiry is lost. */
+      function fallback() { HTMLFormElement.prototype.submit.call(form); }
       fetch(API + '/contact', {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
-      }).then(function (r) { return r.json(); }).then(function (d) {
-        if (d.success) { window.location.href = '/thank-you'; }
-        else { alert(d.error || 'Something went wrong. Please try again.'); if (btn) { btn.disabled = false; btn.textContent = 'Send Message'; } }
-      }).catch(function () { if (btn) { btn.disabled = false; btn.textContent = 'Send Message'; } alert('Network error. Please try again.'); });
+      }).then(function (r) {
+        return r.json().then(function (d) { return { status: r.status, body: d }; }, function () { return null; });
+      }).then(function (res) {
+        if (res && res.body && res.body.success) { window.location.href = '/thank-you'; return; }
+        if (res && res.status >= 400 && res.status < 500 && res.body && res.body.error) {
+          alert(res.body.error + (res.body.errors ? '\n- ' + res.body.errors.join('\n- ') : ''));
+          reset();
+          return;
+        }
+        fallback();
+      }).catch(function () { fallback(); });
     });
   }
 
+  /* Layout hydration (settings, nav, hero, service/portfolio/blog/testimonial
+     grids) is OFF by default. The database seed does not yet match the
+     approved static copy and card markup, so switching it on would change the
+     live design (footer text, nav spacing, grid cards). Set this to true only
+     after the CMS content has been reconciled and visually re-approved. */
+  var HYDRATE_LAYOUT = false;
+
   function init() {
+    if (SECTION === 'contact') { safe(hydrateContactForm); }
     if (PAGE === 'blog-details') { safe(hydrateBlogDetails); return; }
     if (PAGE === 'portfolio-details') { safe(hydrateProjectDetails); return; }
-    if (SECTION === 'contact') { safe(hydrateContactForm); }
 
-    get('/settings').then(applySettings).catch(function () {});
-    get('/navigation').then(applyNav).catch(function () {});
-    get('/pages/sections/home').then(applyHero).catch(function () {});
-
-    get('/services').then(function (list) { if (list && list.length) renderServices(list); }).catch(function () {});
-
-    var isPortfolio = SECTION === 'portfolio';
-    get(isPortfolio ? '/projects' : '/projects/featured').then(function (list) {
-      if (list && list.length) renderProjects(isPortfolio ? list : list.slice(0, 6));
-      else if (!isPortfolio) get('/projects').then(function (all) { if (all && all.length) renderProjects(all.slice(0, 6)); }).catch(function () {});
-    }).catch(function () {});
-
-    get('/api/blog').then(function (list) {
+    /* Blog cards are the one CMS feed that already rendered in production, so it
+       keeps running to leave the current homepage and blog listing unchanged. */
+    get('/blog').then(function (list) {
       if (!list || !list.length) return;
       // Keep the crawlable static catalogue and its filters intact. Add CMS-only
       // published records without replacing or duplicating static articles.
@@ -342,6 +353,20 @@
       } else if (SECTION !== 'blog') {
         renderBlog(list.slice(0, 3));
       }
+    }).catch(function () {});
+
+    if (!HYDRATE_LAYOUT) return;
+
+    get('/settings').then(applySettings).catch(function () {});
+    get('/navigation').then(applyNav).catch(function () {});
+    get('/pages/sections/home').then(applyHero).catch(function () {});
+
+    get('/services').then(function (list) { if (list && list.length) renderServices(list); }).catch(function () {});
+
+    var isPortfolio = SECTION === 'portfolio';
+    get(isPortfolio ? '/projects' : '/projects/featured').then(function (list) {
+      if (list && list.length) renderProjects(isPortfolio ? list : list.slice(0, 6));
+      else if (!isPortfolio) get('/projects').then(function (all) { if (all && all.length) renderProjects(all.slice(0, 6)); }).catch(function () {});
     }).catch(function () {});
 
     get('/testimonials').then(function (list) { if (list && list.length) renderTestimonials(list); }).catch(function () {});

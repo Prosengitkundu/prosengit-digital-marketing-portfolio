@@ -24,7 +24,7 @@ const upload = multer({
   limits: { fileSize: MAX_MB * 1024 * 1024, files: 20 },
   fileFilter: (req, file, cb) => {
     const okTypes = [
-      'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml',
+      'image/jpeg', 'image/png', 'image/webp', 'image/gif',
       'image/avif', 'video/mp4', 'video/webm', 'application/pdf',
       'text/plain', 'application/zip', 'application/json'
     ];

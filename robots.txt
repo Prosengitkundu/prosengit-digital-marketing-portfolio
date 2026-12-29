@@ -1,6 +1,9 @@
 # robots.txt - Prosengit Kundu (https://prosengitkundu.top)
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /backend/
 Disallow: /thank-you
 
 Sitemap: https://prosengitkundu.top/sitemap.xml

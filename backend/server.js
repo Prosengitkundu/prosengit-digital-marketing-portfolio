@@ -77,7 +77,12 @@ app.use((req, res, next) => {
     : '*';
   if (req.headers.origin && (origin === '*' || origin.includes(req.headers.origin))) {
     res.setHeader('Access-Control-Allow-Origin', origin === '*' ? '*' : req.headers.origin);
-    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    // Browsers reject credentialed responses that use a wildcard origin, so the
+    // credentials header is only sent for explicitly allow-listed origins.
+    if (origin !== '*') {
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader('Vary', 'Origin');
+    }
     res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   }
@@ -185,6 +190,29 @@ app.get('/admin/dashboard.html', requireAuth, (req, res) => res.sendFile(path.jo
 app.get('/admin/settings', requireAuth, (req, res) => res.sendFile(path.join(ADMIN_PUBLIC, 'index.html')));
 
 /* ---------------------------------------------------------------------------
+   Public file policy — the repository root is the web root, so source code,
+   the database, git metadata and internal reports must be denied explicitly.
+--------------------------------------------------------------------------- */
+const BLOCKED_TOP_LEVEL = new Set(['backend', 'scripts', 'node_modules', 'test', 'tests']);
+const BLOCKED_EXTENSIONS = /\.(md|db|db-wal|db-shm|sqlite|sqlite3|log|lock|env|sh|ya?ml|toml|ini|map|pem|key|bak|orig)$/i;
+
+function isBlockedPublicPath(urlPath) {
+  let decoded;
+  try { decoded = decodeURIComponent(urlPath); } catch (_) { return true; }
+  const segments = path.posix.normalize(decoded.replace(/\\/g, '/')).split('/').filter(Boolean);
+  if (segments.some((seg) => seg.startsWith('.'))) return true;          // .git, .env, .github …
+  if (segments.length && BLOCKED_TOP_LEVEL.has(segments[0].toLowerCase())) return true;
+  if (segments.some((seg) => /^_drafts$/i.test(seg))) return true;
+  return BLOCKED_EXTENSIONS.test(decoded);
+}
+
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  if (isBlockedPublicPath(req.path)) return res.status(404).send('Not found');
+  next();
+});
+
+/* ---------------------------------------------------------------------------
    Clean URLs — public pages are served without the .html extension.
    ---------------------------------------------------------------------------
      • /about.html, /blog/some-post.html, /index.html …  → 301 to the clean URL
@@ -272,7 +300,7 @@ function injectSeo(html, pathname) {
 
   // Title
   if (row.meta_title) {
-    html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(row.meta_title)}</title>`);
+    html = html.replace(/<title>[^<]*<\/title>/i, () => `<title>${escapeHtml(row.meta_title)}</title>`);
   }
 
   // Meta helpers
@@ -282,7 +310,7 @@ function injectSeo(html, pathname) {
     if (re.test(html)) {
       html = html.replace(re, (m, p1, p2) => `${p1}${escapeHtml(value)}${p2}`);
     } else {
-      html = html.replace('</head>', `${contentProp}${escapeHtml(value)}"></meta></head>`);
+      html = html.replace('</head>', () => `${contentProp}${escapeHtml(value)}"></head>`);
     }
     return html;
   };
@@ -300,9 +328,9 @@ function injectSeo(html, pathname) {
   if (row.canonical_url) {
     const canon = process.env.SITE_URL + (row.canonical_url.startsWith('/') ? row.canonical_url : '/' + row.canonical_url);
     if (/<link rel="canonical"/i.test(html)) {
-      html = html.replace(/<link rel="canonical" href="[^"]*"/i, `<link rel="canonical" href="${escapeHtml(canon)}"`);
+      html = html.replace(/<link rel="canonical" href="[^"]*"/i, () => `<link rel="canonical" href="${escapeHtml(canon)}"`);
     } else {
-      html = html.replace('</head>', `<link rel="canonical" href="${escapeHtml(canon)}"></head>`);
+      html = html.replace('</head>', () => `<link rel="canonical" href="${escapeHtml(canon)}"></head>`);
     }
   }
 
@@ -322,6 +350,7 @@ app.use((req, res, next) => {
   const urlPath = req.path.split('?')[0];
   // Never run HTML middleware on API/admin/uploads
   if (urlPath.startsWith('/api') || urlPath.startsWith('/admin') || urlPath.startsWith('/uploads')) return next();
+  if (isBlockedPublicPath(urlPath)) return next();
 
   let file = urlPath;
   if (file === '/') file = '/index.html';
@@ -354,6 +383,7 @@ app.use((req, res, next) => {
 // Static assets (css/js/images) without SEO injection
 app.use(express.static(SITE_ROOT, {
   index: false,
+  dotfiles: 'deny',
   setHeaders: (res, filePath) => {
     if (/\.(png|jpe?g|webp|gif|avif|svg|ico)$/i.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=86400');
   }
@@ -374,10 +404,13 @@ app.use((req, res) => {
 --------------------------------------------------------------------------- */
 app.use((err, req, res, next) => {
   console.error(err);
+  const status = err.status || err.statusCode || 500;
   if (req.path.startsWith('/api')) {
-    return res.status(err.status || 500).json({ success: false, error: err.message || 'Server error' });
+    // Client errors (bad JSON, oversized body, …) may be shown; server errors never are.
+    const message = status < 500 && err.expose ? err.message : (status < 500 ? 'Bad request' : 'Server error');
+    return res.status(status).json({ success: false, error: message });
   }
-  res.status(err.status || 500).send('Server error');
+  res.status(status).send(status < 500 ? 'Bad request' : 'Server error');
 });
 
 app.listen(PORT, '0.0.0.0', () => {

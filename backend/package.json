@@ -9,10 +9,11 @@
     "dev": "node server.js",
     "init-db": "node db.js --init",
     "create-admin": "node scripts/create-admin.js",
-    "seed": "node db.js --seed"
+    "seed": "node db.js --seed",
+    "test": "node --test tests/server.test.js"
   },
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=22.13.0"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

@@ -4,32 +4,59 @@ const { db } = require('../db');
 const { ok, fail } = require('../utils/helpers');
 const { requireAuth } = require('../middleware/auth');
 
+const rateLimit = require('express-rate-limit');
+
 const router = express.Router();
 
-function validateMessage(b) {
+// Public form: throttle automated submissions per client address.
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, error: 'Too many messages from this address. Please try again later.' }
+});
+
+const LIMITS = { name: 120, email: 254, phone: 40, company: 160, service: 120, subject: 200, message: 5000 };
+
+/* Accepts only plain strings and enforces length caps. Non-string values (objects,
+   arrays) are rejected instead of being coerced to "[object Object]". */
+function readFields(b) {
+  const out = {};
   const errs = [];
-  if (!b.name || !String(b.name).trim()) errs.push('Name is required.');
-  if (!b.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(b.email))) errs.push('A valid email is required.');
+  for (const [key, max] of Object.entries(LIMITS)) {
+    const raw = b[key];
+    if (raw == null) { out[key] = ''; continue; }
+    if (typeof raw !== 'string') { errs.push(`${key} must be text.`); continue; }
+    const value = raw.trim();
+    if (value.length > max) errs.push(`${key} must be ${max} characters or fewer.`);
+    out[key] = value;
+  }
+  return { out, errs };
+}
+
+function validateMessage(b, fields) {
+  const errs = [...fields.errs];
+  if (!fields.out.name) errs.push('Name is required.');
+  if (!fields.out.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields.out.email)) errs.push('A valid email is required.');
   return errs;
 }
 
 // POST /api/contact  (public) — save a contact-form submission
-router.post('/', (req, res) => {
+router.post('/', contactLimiter, (req, res) => {
   const b = req.body || {};
-  const errs = validateMessage(b);
+  const fields = readFields(b);
+  const errs = validateMessage(b, fields);
   if (errs.length) return fail(res, 'Please fix the highlighted fields.', 400, errs);
 
+  const f = fields.out;
   const info = db.prepare(`
     INSERT INTO contact_messages (name, email, phone, company, service, subject, message, status)
     VALUES (?,?,?,?,?,?,?, 'new')
-  `).run(
-    String(b.name).trim(), String(b.email).trim(),
-    b.phone || '', b.company || '', b.service || '',
-    b.subject || '', b.message || ''
-  );
+  `).run(f.name, f.email, f.phone, f.company, f.service, f.subject, f.message);
 
   // Optional email notification (only if SMTP is configured).
-  try { notifyEmail(b); } catch (e) { /* never block a successful save on email failure */ }
+  try { notifyEmail(f); } catch (e) { /* never block a successful save on email failure */ }
 
   ok(res, { id: info.lastInsertRowid, message: 'Thanks! Your message has been received.' }, 201);
 });
