@@ -147,14 +147,15 @@ function buildArticleWorkbook(a) {
   if (!g) throw new Error(`Missing editorial guide for article: ${a.slug}`);
   const decisions = g.decisions.map((entry) => {
     const [name, advice] = entry.split('|');
-    return `<h3>${esc(name)}</h3>\n  <p>${esc(advice)}.</p>`;
+    const sentence = /[.!?]$/.test(advice.trim()) ? advice.trim() : `${advice.trim()}.`;
+    return `<h3>${esc(name)}</h3>\n  <p>${esc(sentence)}</p>`;
   }).join('\n  ');
   const inputs = g.inputs.map((x) => `<li>${esc(x)}</li>`).join('');
   const measures = g.measures.map((x) => `<li>${esc(x)}</li>`).join('');
   const risks = g.risks.map((x) => `<li>${esc(x)}</li>`).join('');
   return `
   <h2>A planning example to work from</h2>
-  <p>Consider ${esc(g.scenario)}. In a situation like this, the useful first question is not what to add next, but which constraint is holding back the result. The aim is to ${esc(g.outcome)}.</p>
+  <p>Picture a case where ${esc(g.scenario)}. In a situation like this, the useful first question is not what to add next, but which constraint is holding back the result. The aim is to ${esc(g.outcome)}.</p>
 
   <h2>Four decisions to settle before you spend budget</h2>
   ${decisions}
