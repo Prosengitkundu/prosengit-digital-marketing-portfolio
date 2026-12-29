@@ -22,7 +22,7 @@ const ARTICLES = [
   img: "assets/images/work/seo-analytics-dashboard.jpg",
   body: `
   <p>Search engine optimization is probably the most misunderstood service in digital marketing. Some businesses buy "SEO" expecting first-page rankings in a month. Others avoid it entirely because a previous provider took their money and disappeared behind vague reports. The truth is simpler and less dramatic: SEO is a set of specific, measurable services — audits, keyword research, on-page optimization, technical fixes, content strategy and authority building — and the right starting point depends on where your website is today.</p>
-  <p>This guide will help you understand which SEO service your business actually needs right now, what each one should deliver, and what a realistic timeline looks like, so you can invest with confidence instead of guesswork.</p>
+  <p>This guide will help you understand which SEO service your business actually needs right now, what each one should deliver, and what a realistic timeline looks like, so you can invest with confidence instead of guesswork.</p> If you are asking how to choose an SEO service for the first time, start with your goal, not with a package name.
 
   <h2>First, understand what "SEO services" actually include</h2>
   <p>When an SEO specialist talks about optimization, they are usually referring to work in four broad areas:</p>
@@ -261,7 +261,7 @@ const ARTICLES = [
   excerpt: "A practical, no-fluff checklist of on-page SEO essentials — titles, meta descriptions, headings, internal links, URLs and image optimization — you can apply page by page.",
   img: "https://images.pexels.com/photos/6248959/pexels-photo-6248959.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=680",
   body: `
-  <p>On-page SEO is the part of search optimization you fully control: the content, structure and HTML of your own pages. It is also where small businesses get the fastest wins, because most small business websites have the same recurring gaps — missing metadata, confusing headings, no internal links and unoptimized images.</p>
+  <p>On-page SEO is the part of search optimization you fully control: the content, structure and HTML of your own pages. It is also where small businesses get the fastest wins, because most small business websites have the same recurring gaps — missing metadata, confusing headings, no internal links and unoptimized images.</p> Treat this on-page SEO checklist for small business as a working document you revisit each time you publish, not a one-time task.
   <p>This checklist is written to be used, not just read. Work through it for each important page on your website, starting with your homepage and your best service pages.</p>
 
   <h2>1. Title tags</h2>
@@ -358,7 +358,7 @@ const ARTICLES = [
   excerpt: "Crawling, indexing, sitemaps, robots.txt, canonicals, speed and structured data — the technical foundations every new website should get right from day one.",
   img: "https://images.pexels.com/photos/270360/pexels-photo-270360.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=680",
   body: `
-  <p>Technical SEO has a reputation for being intimidating, but for a new website the essentials are surprisingly manageable. The goal is simple: make sure search engines can find your pages, understand them, store them in the index and serve them to the right searches — without technical obstacles getting in the way.</p>
+  <p>Technical SEO has a reputation for being intimidating, but for a new website the essentials are surprisingly manageable. The goal is simple: make sure search engines can find your pages, understand them, store them in the index and serve them to the right searches — without technical obstacles getting in the way.</p> If you are wondering what is technical SEO, the short answer is the work that makes your website easy for search engines to crawl, index and understand, before any content or advertising can do its job.</p>
   <p>Getting these basics right at launch is dramatically cheaper than repairing them later, when structure changes require redirects and re-indexing. Here is what matters, in priority order.</p>
 
   <h2>1. Make your site crawlable</h2>
@@ -1897,7 +1897,7 @@ const ARTICLES = [
   excerpt: "Stop boosting posts and start running campaigns: objectives, audience layers, creative testing, lead forms, retargeting and optimization for Facebook & Instagram Ads.",
   img: "assets/images/work/meta-ads-dashboard.jpg",
   body: `
-  <p>Meta Ads — Facebook and Instagram advertising — create demand instead of capturing it. Nobody opens Instagram looking for your service, which means success depends on interrupting the right people with the right creative and giving them a frictionless next step. This guide covers the practical system: objectives, audiences, creative testing, lead handling and retargeting, without hype and without jargon.</p> <p>For a worked example of this approach, read the <a href='/portfolio/meta-ads-lead-campaign'>Meta Ads Lead Campaign Structure</a>.</p>
+  <p>Meta Ads — Facebook and Instagram advertising — create demand instead of capturing it. Nobody opens Instagram looking for your service, which means success depends on interrupting the right people with the right creative and giving them a frictionless next step. This guide covers the practical system: objectives, audiences, creative testing, lead handling and retargeting, without hype and without jargon.</p> Many people ask: how much do Facebook ads cost? The honest answer is that ad spend is set by you and paid directly to Meta, while setup and management are priced separately. My starting prices for Meta Ads setup and Facebook ads management services are on the services page. <p>For a worked example of this approach, read the <a href='/portfolio/meta-ads-lead-campaign'>Meta Ads Lead Campaign Structure</a>.</p>
 
   <h2>How Meta Ads differ from Google Ads</h2>
   <p>Google answers existing intent; Meta manufactures attention. Consequences: Meta needs stronger creative (the ad <em>is</em> the targeting, increasingly), simpler offers work better, and lead quality varies more — which is why qualification inside the funnel matters so much. Many businesses ultimately run both: Google for high-intent capture, Meta for prospecting and retargeting. The full comparison is in <a href="/blog/google-ads-vs-meta-ads">Google Ads vs Meta Ads</a>.</p>
@@ -2122,7 +2122,7 @@ const ARTICLES = [
   excerpt: "YouTube is the world's second search engine. Keyword research, titles, thumbnails, retention and channel strategy — how videos rank and turn viewers into customers.",
   img: "assets/images/work/youtube-thumbnail-designs.jpg",
   body: `
-  <p>YouTube is the world's second-largest search engine — and Google increasingly surfaces videos in regular search results. For educators, coaches, SaaS brands, local experts and creators, YouTube SEO is a compounding visibility channel hiding in plain sight. This guide covers the full system: research, packaging, retention and conversion.</p>
+  <p>YouTube is the world's second-largest search engine — and Google increasingly surfaces videos in regular search results. For educators, coaches, SaaS brands, local experts and creators, YouTube SEO is a compounding visibility channel hiding in plain sight. This guide covers the full system: research, packaging, retention and conversion.</p> If you are considering YouTube SEO for business, the same logic applies: find what your viewers search for, then make each video easy for YouTube and Google to understand.
 
   <h2>How YouTube ranking works</h2>
   <p>YouTube ranks videos on predicted satisfaction: will this searcher or viewer watch, engage and stay on the platform? Core signals include click-through rate (packaging), audience retention and average view duration (content quality), and session behavior (does your video start or extend viewing sessions?). Keywords get you considered; satisfaction gets you ranked. Optimize for both — never for keywords alone.</p>
